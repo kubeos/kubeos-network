@@ -1,0 +1,13 @@
+KubeOS: kubeos-network
+Copyright 2026 KubeOS contributors
+
+This repository's own work - the packaging in debian/, the systemd units and
+the sysctl/modules configuration - is licensed AGPL-3.0 (see LICENSE).
+
+The flannel and CoreDNS binaries are the upstream packages, licensed
+Apache-2.0. They are not part of this repository's source; their copyright is
+with the flannel and CoreDNS projects.
+
+KubeOS is not affiliated with, endorsed by, or sponsored by the Kubernetes
+project, the Cloud Native Computing Foundation, the flannel project or the
+CoreDNS project.
