@@ -1,6 +1,8 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: flannel, containernetworking/plugins, coredns
 Source: https://github.com/kubeos/KubeOS-Linux
+Comment: The flannel and CoreDNS binaries are the upstream Apache-2.0 packages;
+ they are not part of this source package.
 
 Files: *
 Copyright: The flannel, CNI plugins and CoreDNS authors
