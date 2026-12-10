@@ -1,0 +1,23 @@
+#!/bin/sh
+# KubeOS network, postinst: move the CoreDNS health endpoint to loopback on an existing node.
+#
+# WHY   node-setup generates the Corefile at first boot. A node installed before 2026-12-08
+#       has `health {` with no address, so CoreDNS listens on *:8080 (reachable from pods).
+#       The fixed node-setup only helps a fresh install; this patches the file in place.
+# SAFE  Re-runnable; only touches the exact old line and restarts CoreDNS if it changed.
+set -e
+
+# debhelper inserts its generated snippets here; it must sit before this script's own exits.
+#DEBHELPER#
+
+case "${1:-}" in
+    configure) : ;;
+    *) exit 0 ;;
+esac
+
+if [ -f /etc/coredns/Corefile ] && grep -q '^    health {' /etc/coredns/Corefile; then
+    sed -i 's/^    health {/    health 127.0.0.1:8080 {/' /etc/coredns/Corefile
+    systemctl try-restart kubeos-coredns.service >/dev/null 2>&1 || true
+    echo "KubeOS network: bound the CoreDNS health endpoint to 127.0.0.1:8080"
+fi
+exit 0

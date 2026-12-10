@@ -15,7 +15,7 @@ USR_BIN=${1:?usage: fetch-upstream.sh <usr-bin-dir>}
 FLANNEL_VERSION=${FLANNEL_VERSION:-v0.28.10}
 # Pin, not an upstream-signed digest: measured from flannel-v0.28.10-linux-amd64.tar.gz.
 FLANNEL_SHA256=${FLANNEL_SHA256:-7382a05edf2de4df31950eae3d654ea3e140c3aaac1b7e1dd2048ff33b63211f}
-COREDNS_VERSION=${COREDNS_VERSION:-1.14.6}
+COREDNS_VERSION=${COREDNS_VERSION:-1.14.7}
 
 log() { printf 'fetch-upstream: %s\n' "$*"; }
 die() { printf 'fetch-upstream: ERROR: %s\n' "$*" >&2; exit 1; }
