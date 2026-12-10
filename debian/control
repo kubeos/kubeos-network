@@ -10,10 +10,9 @@ Homepage: https://kubeos.in/
 Package: kubeos-network
 Architecture: amd64
 Depends: ${misc:Depends}, iptables, iproute2, ca-certificates, kubernetes-cni
-Description: KubeOS pod networking: CNI plugins, flanneld and cluster DNS
+Description: KubeOS pod networking: the CNI plugins and cluster DNS
  The pieces of the pod network a KubeOS node runs itself, without a DaemonSet and
- without a Pod: flanneld for the overlay and CoreDNS answering cluster names as a
- systemd unit.
+ without a Pod: CoreDNS answering cluster names as a systemd unit.
  .
  The CNI plugins containerd calls (bridge, host-local, loopback, portmap) are NOT
  shipped here: kubernetes-cni - a dependency of the kubelet package, same upstream
@@ -22,5 +21,5 @@ Description: KubeOS pod networking: CNI plugins, flanneld and cluster DNS
  .
  Also carries the runtime prerequisites that belong to networking: /etc/crictl.yaml,
  the sysctl values pod routing needs and the br_netfilter/overlay modules. Upstream
- ships no Debian packages for any of the binaries, so they are fetched and
- checksum-verified at build time.
+ ships no Debian package for CoreDNS, so it is fetched and checksum-verified at
+ build time.

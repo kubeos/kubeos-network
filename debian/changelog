@@ -1,3 +1,12 @@
+kubeos-network (1.9.1-13) trixie; urgency=medium
+
+  * Drop flanneld from the package. The unit was shipped but deliberately
+    disabled (hook 9050) and the CNI is the bridge+host-local plugin on cni0
+    written by node-setup, so the 55 MB binary never ran. The package now
+    ships only CoreDNS.
+
+ -- KubeOS <mail@kubeos.in>  Wed, 10 Dec 2026 17:40:00 +0530
+
 kubeos-network (1.9.1-12) trixie; urgency=medium
 
   * CoreDNS 1.14.6 -> 1.14.7, which fixes two HIGH advisories

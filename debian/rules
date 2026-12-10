@@ -19,10 +19,9 @@ override_dh_installdeb:
 override_dh_dwz:
 	@echo "$(shell sed -n 's/^Source:[[:space:]]*//p' debian/control | head -n 1): dwz skipped (upstream Go binaries)"
 
-# dh_installsystemd would enable and start/restart every unit in this package on its own,
-# which makes flanneld run: hook 9050 says it must stay disabled, because it cannot run as a
-# host service. --no-enable is the whole fix - enabling is the only thing to prevent, and the
-# .wants links shipped in the package state exactly which units are enabled on a fresh install.
+# dh_installsystemd would enable and start/restart the kubeos-coredns unit on its own. That
+# unit is enabled by hook 9050 instead (it needs the Corefile node-setup writes), so
+# --no-enable is the whole fix - enabling is the only thing to prevent.
 # --no-start must NOT be added: it also stops the units during an upgrade and never starts
 # them again, which took the entire control plane down on 2026-11-19 (measured). Restarting a
 # unit around a binary replacement is what Debian does, and it is what we want.
